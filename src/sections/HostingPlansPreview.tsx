@@ -56,9 +56,9 @@ export default function HostingPlansPreview() {
   return (
     <SectionWrapper className="relative">
       {/* Background Effects */}
-      <div className="absolute inset-0">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-neon-purple/10 rounded-full blur-[200px]" />
-        <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-neon-blue/10 rounded-full blur-[150px]" />
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[300px] md:w-[800px] h-[300px] md:h-[600px] bg-neon-purple/10 rounded-full blur-[80px] md:blur-[200px]" />
+        <div className="absolute bottom-0 right-1/4 w-[200px] md:w-[400px] h-[200px] md:h-[400px] bg-neon-blue/10 rounded-full blur-[60px] md:blur-[150px]" />
       </div>
 
       <div className="relative">

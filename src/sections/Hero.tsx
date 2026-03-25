@@ -23,9 +23,9 @@ export default function Hero() {
       <div className="absolute inset-0 grid-pattern opacity-30 pointer-events-none" style={{ zIndex: 1 }} />
       
       {/* Gradient Orbs - CSS based glow effects */}
-      <div className="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-neon-purple/20 rounded-full blur-[150px] animate-pulse-glow pointer-events-none" style={{ zIndex: 1 }} />
-      <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-neon-blue/15 rounded-full blur-[120px] animate-pulse-glow pointer-events-none" style={{ zIndex: 1, animationDelay: '1s' }} />
-      <div className="absolute top-1/2 right-1/3 w-[400px] h-[400px] bg-neon-cyan/10 rounded-full blur-[100px] animate-pulse-glow pointer-events-none" style={{ zIndex: 1, animationDelay: '2s' }} />
+      <div className="absolute top-1/4 left-1/4 w-[300px] md:w-[600px] h-[300px] md:h-[600px] bg-neon-purple/20 md:bg-neon-purple/20 rounded-full blur-[80px] md:blur-[150px] animate-pulse-glow pointer-events-none" style={{ zIndex: 1 }} />
+      <div className="absolute bottom-1/4 right-1/4 w-[250px] md:w-[500px] h-[250px] md:h-[500px] bg-neon-blue/15 md:bg-neon-blue/15 rounded-full blur-[60px] md:blur-[120px] animate-pulse-glow pointer-events-none" style={{ zIndex: 1, animationDelay: '1s' }} />
+      <div className="absolute top-1/2 right-1/3 w-[200px] md:w-[400px] h-[200px] md:h-[400px] bg-neon-cyan/10 md:bg-neon-cyan/10 rounded-full blur-[50px] md:blur-[100px] animate-pulse-glow pointer-events-none" style={{ zIndex: 1, animationDelay: '2s' }} />
 
       {/* Content */}
       <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20" style={{ zIndex: 10 }}>

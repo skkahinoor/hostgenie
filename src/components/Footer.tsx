@@ -22,10 +22,9 @@ const footerLinks = {
     { name: 'API Reference', path: '#' },
   ],
   legal: [
-    { name: 'Privacy Policy', path: '#' },
-    { name: 'Terms of Service', path: '#' },
-    { name: 'Cookie Policy', path: '#' },
-    { name: 'GDPR', path: '#' },
+    { name: 'Privacy Policy', path: '/privacy' },
+    { name: 'Terms & Conditions', path: '/terms' },
+    { name: 'Refund Policy', path: '/refund' },
   ],
 };
 

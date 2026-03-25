@@ -52,9 +52,9 @@ export default function Features() {
   return (
     <SectionWrapper className="relative">
       {/* Background Effects */}
-      <div className="absolute inset-0">
-        <div className="absolute top-1/2 left-0 w-[400px] h-[400px] bg-neon-purple/10 rounded-full blur-[150px] -translate-y-1/2" />
-        <div className="absolute top-1/2 right-0 w-[300px] h-[300px] bg-neon-blue/10 rounded-full blur-[120px] -translate-y-1/2" />
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute top-1/2 left-0 w-[200px] md:w-[400px] h-[200px] md:h-[400px] bg-neon-purple/10 rounded-full blur-[60px] md:blur-[150px] -translate-y-1/2" />
+        <div className="absolute top-1/2 right-0 w-[150px] md:w-[300px] h-[150px] md:h-[300px] bg-neon-blue/10 rounded-full blur-[50px] md:blur-[120px] -translate-y-1/2" />
       </div>
 
       <div className="relative">

@@ -57,14 +57,33 @@
     @apply bg-white/5 backdrop-blur-xl border border-white/10;
   }
   
+  /* Optimize glass for iOS to prevent stutter during scrolling/loading */
+  .is-ios .glass {
+    @apply backdrop-blur-md;
+    -webkit-backdrop-filter: blur(12px);
+  }
+  
   .glass-dark {
     @apply bg-black/20 backdrop-blur-xl border border-white/5;
   }
   
+  .is-ios .glass-dark {
+    @apply backdrop-blur-md;
+    -webkit-backdrop-filter: blur(12px);
+  }
+
   .glow-purple {
     box-shadow: 0 0 40px rgba(168, 85, 247, 0.3), 0 0 80px rgba(168, 85, 247, 0.1);
   }
   
+  /* Reduce box-shadow complexity on iOS */
+  .is-ios .glow-purple,
+  .is-ios .glow-blue,
+  .is-ios .glow-cyan,
+  .is-ios .glow-gold {
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.2);
+  }
+
   .glow-blue {
     box-shadow: 0 0 40px rgba(59, 130, 246, 0.3), 0 0 80px rgba(59, 130, 246, 0.1);
   }
@@ -85,11 +104,20 @@
     @apply -translate-y-1;
   }
   
+  /* Disable hover animations on touch devices to improve response */
+  @media (hover: none) {
+    .hover-lift:hover {
+      @apply translate-y-0;
+    }
+  }
+
   .grid-pattern {
     background-image: 
       linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
       linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
     background-size: 60px 60px;
+    /* Hardware acceleration hint */
+    transform: translate3d(0,0,0);
   }
   
   .grid-pattern-dense {
@@ -97,6 +125,7 @@
       linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
       linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
     background-size: 30px 30px;
+    transform: translate3d(0,0,0);
   }
   
   .noise-overlay {
@@ -113,6 +142,11 @@
     z-index: 1;
   }
   
+  /* Remove noise overlay on iOS as it can cause flickering or lag */
+  .is-ios .noise-overlay::before {
+    display: none;
+  }
+
   .animate-float {
     animation: float 6s ease-in-out infinite;
   }
@@ -126,6 +160,11 @@
     animation: pulse-glow 3s ease-in-out infinite;
   }
   
+  /* Simplify pulse animation for iOS */
+  .is-ios .animate-pulse-glow {
+    animation-duration: 4s;
+  }
+
   .animate-gradient {
     animation: gradient-shift 8s ease infinite;
     background-size: 200% 200%;

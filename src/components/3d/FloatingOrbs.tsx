@@ -1,4 +1,4 @@
-import { useRef, useMemo } from 'react';
+import { useRef, useMemo, useState, useEffect } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 
@@ -25,7 +25,7 @@ function Orb({ position, color, size, speed }: OrbProps) {
 
   return (
     <mesh ref={meshRef} position={position}>
-      <sphereGeometry args={[size, 32, 32]} />
+      <sphereGeometry args={[size, 16, 16]} />
       <meshStandardMaterial
         color={color}
         emissive={color}
@@ -39,11 +39,11 @@ function Orb({ position, color, size, speed }: OrbProps) {
   );
 }
 
-function ParticleField() {
+function ParticleField({ isMobile }: { isMobile: boolean }) {
   const pointsRef = useRef<THREE.Points>(null);
   
   const { positions, colors } = useMemo(() => {
-    const count = 300;
+    const count = isMobile ? 100 : 300;
     const positions = new Float32Array(count * 3);
     const colors = new Float32Array(count * 3);
     
@@ -65,7 +65,7 @@ function ParticleField() {
     }
     
     return { positions, colors };
-  }, []);
+  }, [isMobile]);
 
   useFrame((state) => {
     if (pointsRef.current) {
@@ -86,7 +86,7 @@ function ParticleField() {
         />
       </bufferGeometry>
       <pointsMaterial
-        size={0.06}
+        size={isMobile ? 0.08 : 0.06}
         vertexColors
         transparent
         opacity={0.8}
@@ -110,7 +110,7 @@ function GlowingRings() {
     <group ref={groupRef}>
       {[...Array(4)].map((_, i) => (
         <mesh key={i} rotation={[Math.PI / 2, 0, 0]} position={[0, 0, -4 - i * 1.5]}>
-          <ringGeometry args={[3 + i * 0.8, 3.15 + i * 0.8, 64]} />
+          <ringGeometry args={[3 + i * 0.8, 3.15 + i * 0.8, 32]} />
           <meshBasicMaterial
             color={i === 0 ? '#a855f7' : i === 1 ? '#3b82f6' : i === 2 ? '#06b6d4' : '#ec4899'}
             transparent
@@ -124,12 +124,27 @@ function GlowingRings() {
 }
 
 export default function FloatingOrbs() {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
   return (
     <div className="absolute inset-0 w-full h-full" style={{ zIndex: 0 }}>
       <Canvas
         camera={{ position: [0, 0, 10], fov: 60 }}
-        dpr={[1, 2]}
-        gl={{ antialias: true, alpha: true }}
+        dpr={isMobile ? [1, 1] : [1, 2]}
+        gl={{ 
+          antialias: !isMobile, 
+          alpha: true,
+          powerPreference: "high-performance"
+        }}
         style={{ width: '100%', height: '100%' }}
       >
         <ambientLight intensity={0.4} />
@@ -138,17 +153,23 @@ export default function FloatingOrbs() {
         <pointLight position={[0, 10, -5]} intensity={0.8} color="#06b6d4" />
         <pointLight position={[5, -5, 5]} intensity={0.5} color="#ec4899" />
         
-        {/* Main floating orbs - larger and more visible */}
+        {/* Main floating orbs */}
         <Orb position={[-5, 2, -3]} color="#a855f7" size={1.2} speed={0.6} />
         <Orb position={[5, -1, -4]} color="#3b82f6" size={0.9} speed={0.8} />
         <Orb position={[0, 3, -5]} color="#06b6d4" size={0.7} speed={1} />
-        <Orb position={[-3, -2, -2]} color="#ec4899" size={0.6} speed={0.7} />
-        <Orb position={[4, 2, -3]} color="#8b5cf6" size={0.5} speed={0.9} />
-        <Orb position={[-2, -3, -4]} color="#06b6d4" size={0.4} speed={1.1} />
         
-        <ParticleField />
-        <GlowingRings />
+        {!isMobile && (
+          <>
+            <Orb position={[-3, -2, -2]} color="#ec4899" size={0.6} speed={0.7} />
+            <Orb position={[4, 2, -3]} color="#8b5cf6" size={0.5} speed={0.9} />
+            <Orb position={[-2, -3, -4]} color="#06b6d4" size={0.4} speed={1.1} />
+          </>
+        )}
+        
+        <ParticleField isMobile={isMobile} />
+        {!isMobile && <GlowingRings />}
       </Canvas>
     </div>
   );
 }
+
