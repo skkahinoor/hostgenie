@@ -1,4 +1,3 @@
-import React from 'react';
 import LegalLayout from '@/components/LegalLayout';
 
 export default function RefundPolicy() {
@@ -6,7 +5,7 @@ export default function RefundPolicy() {
     <LegalLayout title="Refund Policy" lastUpdated="March 20, 2026">
       <section>
         <h2 className="text-2xl font-bold text-white mb-4">1. Refund Eligibility</h2>
-        <p>HostGenie offers a 30-day money-back guarantee for most web hosting plans. If you are not satisfied with our services within 30 days of registration, you may request a refund.</p>
+        <p>HostGenie offers a 7-day money-back guarantee for most web hosting plans. If you are not satisfied with our services within 7 days of registration, you may request a refund.</p>
       </section>
 
       <section>
@@ -27,7 +26,7 @@ export default function RefundPolicy() {
         <p>To request a refund, please follow these steps:
           <ul className="list-disc pl-6 space-y-2 mt-4">
             <li>Submit a cancellation request through your account dashboard.</li>
-            <li>Contact our support team within the 30-day period.</li>
+            <li>Contact our support team within the 7-day period.</li>
             <li>Provide a reason for your satisfaction (to help us improve).</li>
           </ul>
         </p>

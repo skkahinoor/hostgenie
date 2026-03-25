@@ -19,6 +19,7 @@ const plans = [
     ],
     icon: 'sparkles' as const,
     highlighted: false,
+    link: 'https://hostgenie.in/clients/index.php?rp=/store/web-hosting/individual'
   },
   {
     name: 'Business',
@@ -34,6 +35,7 @@ const plans = [
     ],
     icon: 'zap' as const,
     highlighted: true,
+    link: 'https://hostgenie.in/clients/index.php?rp=/store/web-hosting/business'
   },
   {
     name: 'Enterprise',
@@ -49,6 +51,7 @@ const plans = [
     ],
     icon: 'crown' as const,
     highlighted: false,
+    link: 'https://hostgenie.in/clients/index.php?rp=/store/web-hosting/enterprise'
   },
 ];
 
@@ -75,6 +78,7 @@ export default function HostingPlansPreview() {
                 <PricingCard
                   {...plan}
                   delay={index * 0.1}
+                  onCtaClick={() => window.location.href = plan.link}
                 />
               </div>
             </div>
@@ -110,7 +114,7 @@ export default function HostingPlansPreview() {
           className="mt-12 text-center"
         >
           <p className="text-white/50 text-sm">
-            30-day money-back guarantee • No hidden fees • Cancel anytime
+            7-day money-back guarantee • No hidden fees • Cancel anytime
           </p>
         </motion.div>
       </div>

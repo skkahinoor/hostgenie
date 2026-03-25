@@ -16,6 +16,7 @@ import GridBackground from '@/components/3d/GridBackground';
 const plans = [
   {
     name: 'Individual',
+    link: 'https://hostgenie.in/clients/index.php?rp=/store/web-hosting/individual',
     price: { monthly: 199, yearly: 1990 },
     description: 'Perfect for personal websites and blogs',
     icon: Sparkles,
@@ -34,6 +35,7 @@ const plans = [
   },
   {
     name: 'Business',
+    link: 'https://hostgenie.in/clients/index.php?rp=/store/web-hosting/business',
     price: { monthly: 299, yearly: 2990 },
     description: 'Ideal for growing businesses',
     icon: Zap,
@@ -53,6 +55,7 @@ const plans = [
   },
   {
     name: 'Enterprise',
+    link: 'https://hostgenie.in/clients/index.php?rp=/store/web-hosting/enterprise',
     price: { monthly: 599, yearly: 5990 },
     description: 'For large-scale applications',
     icon: Crown,
@@ -175,6 +178,7 @@ export default function Hosting() {
                     </div>
 
                     <Button
+                      onClick={() => window.location.href = plan.link}
                       className={`w-full font-medium ${
                         plan.highlighted
                           ? 'bg-gradient-to-r from-neon-purple to-neon-blue hover:opacity-90'
